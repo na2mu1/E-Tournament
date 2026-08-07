@@ -1,5 +1,6 @@
 import './styles/globals.css'
-import React from 'react'
+import React, { Suspense } from 'react'
+import Loader from '../components/Loader'
 
 export const metadata = {
   title: 'AeroNova — Premium Digital Platform',
@@ -10,7 +11,9 @@ export default function RootLayout({ children }:{children:React.ReactNode}){
   return (
     <html lang="en">
       <body>
-        {children}
+        <Suspense fallback={<Loader/>}>
+          {children}
+        </Suspense>
       </body>
     </html>
   )
